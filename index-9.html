@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadiya Abdulazeez | Creative Technologist & Vibe Coder</title>
+    <meta name="description" content="Portfolio of Nadiya Abdulazeez. Bridging human intent with artificial intelligence through Vibe Coding.">
+    
+    <style>
+        /* -------------------------------------------------------------
+        VARIABLES & RESET
+        ------------------------------------------------------------- */
+        :root {
+            /* PALETTE: Deep Matte Black & Electric Baby Blue */
+            --bg-body: #050505;
+            --bg-panel: #0F0F0F;
+            --text-main: #F0F0F0;
+            --text-muted: #999999;
+            
+            /* The Accent: Electric Baby Blue */
+            --accent: #2DE1FC; 
+            --accent-soft: rgba(45, 225, 252, 0.1);
+            --border: #222222;
+            
+            /* TYPOGRAPHY */
+            --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            
+            --ease-fluid: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.8; /* Increased for editorial readability */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* -------------------------------------------------------------
+        TYPOGRAPHY
+        ------------------------------------------------------------- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 65ch; /* Optimal reading width */
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .text-lead {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            font-family: var(--font-serif);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .eyebrow {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        /* -------------------------------------------------------------
+        LAYOUT UTILITIES
+        ------------------------------------------------------------- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 140px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* -------------------------------------------------------------
+        HERO SECTION
+        ------------------------------------------------------------- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        /* The Hero Avatar - Kept exactly as requested */
+        .hero-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border);
+            /* Baby Blue Glow */
+            box-shadow: 0 0 40px rgba(45, 225, 252, 0.05);
+            position: relative;
+            z-index: 1;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { box-shadow: 0 0 30px rgba(45, 225, 252, 0.05); }
+            50% { box-shadow: 0 0 50px rgba(45, 225, 252, 0.2); }
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%; /* Perfect face centering */
+            transform: scale(1.05);
+        }
+
+        .hero-text-block {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .scroll-indicator {
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* -------------------------------------------------------------
+        ABOUT / MANIFESTO
+        ------------------------------------------------------------- */
+        .manifesto-section {
+            border-top: 1px solid var(--border);
+        }
+
+        .manifesto-content h3 {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-style: normal;
+            color: var(--text-main);
+        }
+
+        /* -------------------------------------------------------------
+        THE NARRATIVE THREAD (Interactive Rope)
+        ------------------------------------------------------------- */
+        .thread-section {
+            background-color: var(--bg-panel); 
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .thread-intro {
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+
+        /* Progress Bar */
+        .thread-progress-bar {
+            height: 2px;
+            width: 100%;
+            background: var(--border);
+            position: relative;
+            margin-bottom: 0;
+            display: none; /* Desktop only */
+        }
+        
+        .thread-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.6s var(--ease-fluid);
+            box-shadow: 0 0 10px rgba(45, 225, 252, 0.5);
+        }
+
+        .thread-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Thread Items (Accordion) */
+        .story-chapter {
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 0;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+        }
+
+        .story-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            transition: color 0.4s;
+        }
+
+        .story-number {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+
+        .story-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.6s var(--ease-fluid), opacity 0.6s;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Active State */
+        .story-chapter.active .story-title {
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .story-chapter.active .story-content {
+            max-height: 400px;
+            opacity: 1;
+            padding-top: 1.5rem;
+            padding-bottom: 1rem;
+        }
+
+        /* Desktop Layout */
+        @media (min-width: 900px) {
+            .thread-progress-bar { display: block; }
+            
+            .thread-container {
+                flex-direction: row;
+                height: 550px; /* Taller for more content */
+                border: 1px solid var(--border);
+                border-top: none;
+            }
+
+            .story-chapter {
+                flex: 1;
+                border-bottom: none;
+                border-right: 1px solid var(--border);
+                display: flex;
+                flex-direction: column;
+                padding: 3rem 2rem;
+                transition: flex 0.8s var(--ease-fluid), background 0.4s;
+            }
+
+            .story-chapter:last-child {
+                border-right: none;
+            }
+
+            .story-chapter.active {
+                flex: 3.5; /* Wider expansion */
+                background: linear-gradient(to bottom, var(--accent-soft), transparent);
+            }
+
+            .story-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 0;
+                height: 100%; 
+            }
+
+            .story-chapter:not(.active) .story-title {
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+                margin-top: auto;
+                margin-bottom: auto;
+                white-space: nowrap;
+            }
+
+            .story-chapter.active .story-header {
+                height: auto;
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+                margin-bottom: 2rem;
+            }
+
+            .story-content {
+                max-height: none;
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.5s 0.2s;
+                padding: 0;
+            }
+
+            .story-chapter.active .story-content {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* -------------------------------------------------------------
+        PROCESS GRID
+        ------------------------------------------------------------- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .process-step {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .step-num {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-family: var(--font-sans);
+        }
+
+        /* -------------------------------------------------------------
+        CASE STUDY (The Meta Project)
+        ------------------------------------------------------------- */
+        .case-study {
+            background: var(--bg-panel);
+            padding: 4rem;
+        }
+
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            margin-right: 8px;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* -------------------------------------------------------------
+        CONTACT
+        ------------------------------------------------------------- */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .contact-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .contact-link:hover::after {
+            width: 100%;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        /* -------------------------------------------------------------
+        ANIMATIONS
+        ------------------------------------------------------------- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .grid-2, .case-study-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .case-study { padding: 2rem; }
+            h1 { font-size: 2.8rem; }
+            .hero-text-block p { font-size: 1rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container fade-up">
+            <div class="hero-avatar">
+                <!-- Using fixed object position -->
+                <img src="https://i.ibb.co/pVrW0Kk/1767606371550.jpg" alt="Nadiya Abdulazeez" class="hero-img">
+            </div>
+            
+            <div class="hero-text-block">
+                <span class="eyebrow">Creative Technologist</span>
+                <h1>Nadiya Abdulazeez</h1>
+                <p class="text-lead">
+                    Bridging the gap between human intent and artificial intelligence.
+                </p>
+                <div class="scroll-indicator">Scroll to Explore</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT / MANIFESTO -->
+    <section class="section-padding manifesto-section">
+        <div class="container">
+            <div class="grid-2 fade-up">
+                <div>
+                    <span class="eyebrow">The Approach</span>
+                    <h2>Code with Taste.<br>Logic with Soul.</h2>
+                </div>
+                <div class="manifesto-content">
+                    <p>
+                        We are entering an era where anyone can generate code, but few can direct it effectively. I am a <strong>Creative Technologist</strong> and <strong>Vibe Coder</strong>. This means I don't just prompt AI to write functions; I architect digital experiences.
+                    </p>
+                    <p>
+                        My work sits at the intersection of technical precision and intuitive design. I treat Large Language Models (LLMs) not as a replacement for creativity, but as a high-velocity engine that requires a skilled driver.
+                    </p>
+                    <h3>Who I Work With</h3>
+                    <p>
+                        I partner with founders, brands, and creative teams who value speed but refuse to compromise on the "human feel" of their digital products.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE CAPABILITIES THREAD -->
+    <section class="section-padding thread-section">
+        <div class="container">
+            <div class="thread-intro fade-up">
+                <span class="eyebrow">Capabilities</span>
+                <h2>The Narrative Thread</h2>
+                <p>Click below to explore how I translate abstract concepts into working systems.</p>
+            </div>
+            
+            <!-- Desktop Progress Visual -->
+            <div class="thread-progress-bar fade-up">
+                <div class="thread-progress-fill" id="threadFill"></div>
+            </div>
+
+            <div class="thread-container fade-up">
+                
+                <!-- 1. Vibe Coding -->
+                <div class="story-chapter active" data-index="0">
+                    <div class="story-header">
+                        <span class="story-number">01</span>
+                        <span class="story-title">Vibe Coding</span>
+                    </div>
+                    <div class="story-content">
+                        <h3>Direction Over Syntax</h3>
+                        <p>
+                            Vibe Coding is the practice of coding with taste. It involves guiding AI not just to write valid syntax, but to understand the <em>intent</em> behind the feature.
+                        </p>
+                        <p>
+                            <strong>The Value:</strong> I ensure your digital product feels "alive" and responsive, avoiding the stiff, robotic feel of standard auto-generated code.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Prompt Engineering -->
+                <div class="story-chapter" data-index="1">
+                    <div class="story-header">
+                        <span class="story-number">02</span>
+                        <span class="story-title">Prompt Engineering</span>
+                    </div>
+                    <div class="story-content">
+                        <h3>The Art of Asking</h3>
+                        <p>
+                            AI is a mirror—it reflects the quality of your input. I craft precise, structured, and nuanced prompts to guide models away from generic outputs and toward bespoke solutions.
+                        </p>
+                        <p>
+                            <strong>The Value:</strong> I save you hours of trial-and-error by extracting production-ready results from LLMs on the first few tries.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. AI-Assisted Web Dev -->
+                <div class="story-chapter" data-index="2">
+                    <div class="story-header">
+                        <span class="story-number">03</span>
+                        <span class="story-title">AI Web Dev</span>
+                    </div>
+                    <div class="story-content">
+                        <h3>Speed Without Compromise</h3>
+                        <p>
+                            I utilize AI to handle the heavy lifting of boilerplate code and logic generation. This frees me to focus on high-level architecture, security, and user experience.
+                        </p>
+                        <p>
+                            <strong>The Value:</strong> You get high-quality web applications built significantly faster than traditional development cycles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4. Creative Systems -->
+                <div class="story-chapter" data-index="3">
+                    <div class="story-header">
+                        <span class="story-number">04</span>
+                        <span class="story-title">Creative Systems</span>
+                    </div>
+                    <div class="story-content">
+                        <h3>Holistic Design</h3>
+                        <p>
+                            A website is more than just code; it's a system of motion, typography, and interaction. I ensure the frontend logic matches the creative vision perfectly.
+                        </p>
+                        <p>
+                            <strong>The Value:</strong> A cohesive product where the technology supports the brand story, rather than fighting against it.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section-padding">
+        <div class="container">
+            <span class="eyebrow fade-up">Methodology</span>
+            <h2 class="fade-up" style="margin-bottom: 3rem;">How I Work</h2>
+            
+            <div class="process-grid fade-up">
+                <div class="process-step">
+                    <span class="step-num">01. Translation</span>
+                    <p>I start by listening. I translate your abstract business goals and visual ideas into a technical roadmap that AI systems can process effectively.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">02. Direction</span>
+                    <p>I generate the core structure. I don't accept the first result; I iterate, tweak parameters, and refine the output until it meets a high standard of quality.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">03. Refinement</span>
+                    <p>The human touch. I polish the spacing, timing, and interactions manually to ensure the final product feels bespoke and professionally crafted.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE CASE STUDY -->
+    <section class="section-padding" style="background: var(--bg-panel);">
+        <div class="container">
+            <span class="eyebrow fade-up">Live Case Study</span>
+            <div class="case-study fade-up">
+                <div class="case-study-grid">
+                    <div>
+                        <h2>This Portfolio.</h2>
+                        <div style="margin-top: 1rem;">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS Grid</span>
+                            <span class="tech-tag">No Frameworks</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p>
+                            This website itself is the primary proof of my philosophy. It was built to demonstrate that AI-assisted development doesn't have to look generic.
+                        </p>
+                        <p>
+                            <strong>The Concept:</strong> A digital editorial experience that feels like a high-end magazine.
+                        </p>
+                        <p>
+                            <strong>The Execution:</strong> I directed the code to prioritize smooth easing, typographic hierarchy, and "human" spacing. There are no heavy frameworks here—just clean, intentional code.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <footer class="section-padding contact-section" id="contact">
+        <div class="container fade-up">
+            <span class="eyebrow">Status: Available for projects</span>
+            <h2 style="max-width: 600px; margin: 0 auto;">Let's build something thoughtful together.</h2>
+            
+            <p style="margin-top: 2rem;">Reach out if you value clarity, taste, and intention.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:Abdulazeeznadia@gmail.com" class="contact-link">Email</a>
+                <a href="https://wa.me/qr/HPTJQ4AIVVFZF1" class="contact-link">WhatsApp</a>
+                <a href="https://x.com/thaagarlnadia" class="contact-link">Twitter (X)</a>
+            </div>
+            
+            <div style="margin-top: 5rem; font-size: 0.8rem; color: var(--text-muted);">
+                &copy; 2024 Nadiya Abdulazeez. Abuja, Nigeria.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // SCROLL REVEAL ANIMATION
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // THREAD / ROPE INTERACTION
+        const chapters = document.querySelectorAll('.story-chapter');
+        const fill = document.getElementById('threadFill');
+        let activeIndex = 0;
+        let interval;
+
+        function setActiveChapter(index) {
+            chapters.forEach(c => c.classList.remove('active'));
+            chapters[index].classList.add('active');
+
+            // Update Line Width (Desktop visual)
+            const percent = ((index + 1) / chapters.length) * 100;
+            fill.style.width = `${percent}%`;
+
+            activeIndex = index;
+        }
+
+        function nextChapter() {
+            let next = activeIndex + 1;
+            if (next >= chapters.length) next = 0;
+            setActiveChapter(next);
+        }
+
+        function startAutoPlay() {
+            interval = setInterval(nextChapter, 5000); // Slower, calmer interval
+        }
+
+        function stopAutoPlay() {
+            clearInterval(interval);
+        }
+
+        // Initialize
+        startAutoPlay();
+        setActiveChapter(0);
+
+        // Interaction Listeners
+        chapters.forEach((chapter, i) => {
+            chapter.addEventListener('mouseenter', () => {
+                stopAutoPlay();
+                setActiveChapter(i);
+            });
+            
+            chapter.addEventListener('mouseleave', () => {
+                startAutoPlay();
+            });
+
+            // Mobile/Touch Interaction
+            chapter.addEventListener('click', () => {
+                stopAutoPlay();
+                setActiveChapter(i);
+                setTimeout(startAutoPlay, 6000); // Resume after reading
+            });
+        });
+    </script>
+</body>
+</html>
+
+
